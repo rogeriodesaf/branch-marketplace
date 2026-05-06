@@ -9,6 +9,7 @@ import org.springframework.batch.core.job.builder.JobBuilder;
 import org.springframework.batch.core.repository.JobRepository;
 import org.springframework.batch.core.step.Step;
 import org.springframework.batch.core.step.builder.StepBuilder;
+import org.springframework.batch.infrastructure.item.ItemReader;
 import org.springframework.batch.infrastructure.item.database.JpaItemWriter;
 import org.springframework.batch.infrastructure.item.database.JpaPagingItemReader;
 import org.springframework.context.annotation.Bean;
@@ -29,7 +30,8 @@ public class BatchConfig {
     @Bean
     public Step step(JobRepository jobRepository,
                      PlatformTransactionManager transactionManager,
-                     JpaPagingItemReader<Pedido> reader,
+                    // JpaPagingItemReader<Pedido> reader,
+                     ItemReader<Pedido> reader,
                      PedidoProcessor processor,
                      JpaItemWriter<Pedido> writer){
 

@@ -10,7 +10,14 @@ public class PedidoProcessor implements ItemProcessor<Pedido,Pedido> {
 
     @Override
     public Pedido process(Pedido pedido){
+
+        System.out.println("================================");
+        System.out.println("PROCESSANDO PEDIDO ID: "+ pedido.getId());
         pedido.setStatusPedido(StatusPedido.ENVIADO);
+
+        System.out.println("STATUS ALTERADO PARA ENVIADO");
+        System.out.println("================================");
+        //System.out.println("Pedido ID "+ pedido.getId()+ " alterado para enviado");
         return pedido;
     }
 }
